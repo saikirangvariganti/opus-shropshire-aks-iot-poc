@@ -1,0 +1,47 @@
+{
+  "front_door_name": "biometric-fd",
+  "origin_group": "biometric-aks",
+  "routing_rules": [
+    {
+      "name": "api-routing",
+      "accepted_protocols": ["Https"],
+      "patterns_to_match": ["/api/*", "/health"],
+      "frontend_endpoints": ["biometric-frontend"],
+      "forwarding_configuration": {
+        "forwarding_protocol": "HttpsOnly",
+        "backend_pool": "biometric-aks",
+        "cache_enabled": false
+      }
+    },
+    {
+      "name": "redirect-http-to-https",
+      "accepted_protocols": ["Http"],
+      "patterns_to_match": ["/*"],
+      "redirect_configuration": {
+        "redirect_type": "PermanentRedirect",
+        "redirect_protocol": "HttpsOnly"
+      }
+    }
+  ],
+  "waf_policy": "enabled",
+  "waf_mode": "Prevention",
+  "caching": "disabled",
+  "health_probe": {
+    "protocol": "Https",
+    "path": "/health",
+    "interval_in_seconds": 30
+  },
+  "load_balancing": {
+    "additional_latency_in_milliseconds": 50,
+    "sample_size": 4,
+    "successful_samples_required": 2
+  },
+  "frontend_endpoint": {
+    "name": "biometric-frontend",
+    "host_name": "biometric-fd.azurefd.net",
+    "https_configuration": {
+      "certificate_source": "AzureKeyVault",
+      "minimum_tls_version": "1.2"
+    }
+  }
+}

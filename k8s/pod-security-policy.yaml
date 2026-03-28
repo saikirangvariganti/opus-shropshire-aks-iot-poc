@@ -1,0 +1,56 @@
+---
+# PodDisruptionBudget for biometric workloads high availability
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: biometric-api-pdb
+  namespace: biometric-platform
+  labels:
+    security-zone: restricted
+    project: opus-shropshire
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: biometric-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: biometric-processor-pdb
+  namespace: biometric-platform
+  labels:
+    security-zone: restricted
+    project: opus-shropshire
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: biometric-processor
+---
+# Pod Security Admission configuration (namespace-level)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pod-security-config
+  namespace: biometric-platform
+  labels:
+    security-zone: restricted
+    project: opus-shropshire
+data:
+  policy: |
+    enforce: restricted
+    warn: restricted
+    audit: restricted
+  securityContext: |
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 3000
+    fsGroup: 2000
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false

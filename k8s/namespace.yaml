@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: biometric-platform
+  labels:
+    name: biometric-platform
+    environment: production
+    security-zone: restricted
+    data-classification: biometric
+    managed-by: terraform
+  annotations:
+    scheduler.alpha.kubernetes.io/node-selector: "workload-type=biometric"
+    net.beta.kubernetes.io/network-policy: "restricted"
+    contact: "platform-team@opus-shropshire.gov.uk"
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: biometric-platform-quota
+  namespace: biometric-platform
+spec:
+  hard:
+    requests.cpu: "16"
+    requests.memory: 32Gi
+    limits.cpu: "32"
+    limits.memory: 64Gi
+    pods: "50"
+    services: "20"
+    persistentvolumeclaims: "10"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: biometric-platform-limits
+  namespace: biometric-platform
+spec:
+  limits:
+  - type: Container
+    default:
+      cpu: "500m"
+      memory: "512Mi"
+    defaultRequest:
+      cpu: "100m"
+      memory: "128Mi"
+    max:
+      cpu: "4"
+      memory: "8Gi"

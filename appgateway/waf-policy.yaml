@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: biometric-waf-policy
+  namespace: biometric-platform
+  labels:
+    component: waf
+    security-zone: restricted
+    project: opus-shropshire
+data:
+  waf-policy.json: |
+    {
+      "name": "biometric-waf",
+      "type": "Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies",
+      "properties": {
+        "policySettings": {
+          "requestBodyCheck": true,
+          "maxRequestBodySizeInKb": 128,
+          "fileUploadLimitInMb": 100,
+          "state": "Enabled",
+          "mode": "Prevention"
+        },
+        "managedRules": {
+          "managedRuleSets": [
+            {
+              "ruleSetType": "OWASP",
+              "ruleSetVersion": "3.2",
+              "ruleGroupOverrides": []
+            },
+            {
+              "ruleSetType": "Microsoft_BotManagerRuleSet",
+              "ruleSetVersion": "0.1"
+            }
+          ],
+          "exclusions": []
+        },
+        "customRules": [
+          {
+            "name": "BlockSuspiciousBiometricRequests",
+            "priority": 10,
+            "ruleType": "MatchRule",
+            "action": "Block",
+            "matchConditions": [
+              {
+                "matchVariables": [
+                  {
+                    "variableName": "RequestHeaders",
+                    "selector": "User-Agent"
+                  }
+                ],
+                "operator": "Contains",
+                "negationConditon": false,
+                "matchValues": ["sqlmap", "nikto", "nessus", "openvas"],
+                "transforms": ["Lowercase"]
+              }
+            ]
+          },
+          {
+            "name": "EnforceBiometricDataProtection",
+            "priority": 20,
+            "ruleType": "MatchRule",
+            "action": "Block",
+            "matchConditions": [
+              {
+                "matchVariables": [
+                  {
+                    "variableName": "RequestUri"
+                  }
+                ],
+                "operator": "Contains",
+                "negationConditon": false,
+                "matchValues": ["/biometric/export", "/biometric/bulk-download"],
+                "transforms": ["Lowercase"]
+              }
+            ]
+          },
+          {
+            "name": "RateLimitBiometricEndpoints",
+            "priority": 30,
+            "ruleType": "RateLimitRule",
+            "action": "Block",
+            "rateLimitDuration": "OneMin",
+            "rateLimitThreshold": 100,
+            "matchConditions": [
+              {
+                "matchVariables": [
+                  {
+                    "variableName": "RequestUri"
+                  }
+                ],
+                "operator": "BeginsWith",
+                "negationConditon": false,
+                "matchValues": ["/api/biometric/"]
+              }
+            ]
+          }
+        ]
+      }
+    }

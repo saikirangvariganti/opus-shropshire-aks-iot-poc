@@ -1,0 +1,35 @@
+{
+  "displayName": "BiometricKiosk-UpdateRing",
+  "description": "Windows Update ring for biometric kiosk devices - deferred updates to ensure stability",
+  "settings": {
+    "qualityUpdatesDeferralPeriodInDays": 7,
+    "featureUpdatesDeferralPeriodInDays": 30,
+    "automaticUpdateMode": "AutoInstallAndRebootAtScheduledTime",
+    "scheduledInstallDay": "Sunday",
+    "scheduledInstallTime": 2,
+    "microsoftUpdateServiceAllowed": true,
+    "driversExcluded": false,
+    "businessReadyUpdatesOnly": "allUpdates",
+    "deliveryOptimizationMode": "httpWithPeeringNat",
+    "prereleaseFeatures": "notConfigured",
+    "updateWeeks": null,
+    "qualityUpdatesPaused": false,
+    "featureUpdatesPaused": false,
+    "qualityUpdatesPauseExpiryDateTime": null,
+    "featureUpdatesPauseExpiryDateTime": null,
+    "skipChecksBeforeRestart": false,
+    "updateNotificationLevel": "restartWarningsOnly",
+    "deadlineForFeatureUpdatesInDays": 14,
+    "deadlineForQualityUpdatesInDays": 5,
+    "deadlineGracePeriodInDays": 2,
+    "postponeRebootUntilAfterDeadline": false
+  },
+  "assignments": [
+    {
+      "target": {
+        "@odata.type": "#microsoft.graph.groupAssignmentTarget",
+        "groupId": "BiometricKiosks-Group-ID"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "environment": "production",
+  "aks_cluster": "biometric-aks",
+  "appgateway_name": "biometric-appgw",
+  "frontdoor_name": "biometric-fd",
+  "security_zone": "restricted",
+  "intune_group": "BiometricKiosks",
+  "key_vault_name": "biometric-kv",
+  "resource_group": "rg-biometric-aks-production",
+  "location": "uksouth",
+  "namespace": "biometric-platform",
+  "container_registry": "biometricregistry.azurecr.io",
+  "log_analytics_workspace": "law-biometric-aks-production",
+  "networking": {
+    "vnet_name": "vnet-biometric-aks-production",
+    "aks_subnet": "aks-subnet",
+    "appgw_subnet": "appgw-subnet",
+    "address_space": "10.0.0.0/16"
+  },
+  "security": {
+    "waf_mode": "Prevention",
+    "owasp_ruleset": "3.2",
+    "tls_minimum_version": "1.2",
+    "private_cluster": true,
+    "rbac_enabled": true
+  },
+  "monitoring": {
+    "retention_days": 90,
+    "alerts_enabled": true,
+    "diagnostic_settings": true
+  }
+}

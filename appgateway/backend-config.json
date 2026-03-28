@@ -1,0 +1,48 @@
+{
+  "backend_pool": "biometric-api",
+  "health_probe": {
+    "protocol": "Https",
+    "path": "/health",
+    "interval": 30,
+    "timeout": 30,
+    "unhealthy_threshold": 3,
+    "host": "biometric-api.internal",
+    "match": {
+      "status_codes": ["200-399"]
+    }
+  },
+  "routing_rules": [
+    {
+      "name": "api-route",
+      "path": "/api/*",
+      "backend_pool": "biometric-api",
+      "rewrite_rules": [
+        {
+          "name": "add-security-headers",
+          "response_headers": {
+            "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "Content-Security-Policy": "default-src 'self'"
+          }
+        }
+      ]
+    },
+    {
+      "name": "health-route",
+      "path": "/health",
+      "backend_pool": "biometric-api",
+      "rewrite_rules": []
+    }
+  ],
+  "ssl_certificate": "biometric-tls",
+  "waf_policy": "biometric-waf",
+  "connection_draining": {
+    "enabled": true,
+    "drain_timeout_in_seconds": 60
+  },
+  "cookie_based_affinity": "Disabled",
+  "request_timeout": 30,
+  "protocol": "Https",
+  "port": 443
+}

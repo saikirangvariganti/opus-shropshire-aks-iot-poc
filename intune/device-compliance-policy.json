@@ -1,0 +1,47 @@
+{
+  "platform": "Windows10",
+  "displayName": "BiometricKiosk-Compliance",
+  "description": "Compliance policy for Windows IoT Enterprise biometric kiosk devices managed by Opus Shropshire",
+  "scheduledActionsForRule": [
+    {
+      "ruleName": "PasswordRequired",
+      "scheduledActionConfigurations": [
+        {
+          "actionType": "block",
+          "gracePeriodHours": 0
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "bitLockerEnabled": true,
+    "secureBootEnabled": true,
+    "tpmRequired": true,
+    "minimumOsVersion": "10.0.19041",
+    "maximumOsVersion": "",
+    "passwordRequired": true,
+    "passwordMinimumLength": 12,
+    "passwordRequiredType": "alphanumericWithSymbols",
+    "passwordMinutesOfInactivityBeforeLock": 5,
+    "storageRequireDeviceEncryption": true,
+    "activeFirewallRequired": true,
+    "defenderEnabled": true,
+    "defenderVersion": "",
+    "signatureOutOfDate": false,
+    "rtpEnabled": true,
+    "antivirusRequired": true,
+    "antiSpywareRequired": true,
+    "codeIntegrityEnabled": true,
+    "earlyLaunchAntiMalwareDriverEnabled": true,
+    "requireHealthyDeviceReport": true,
+    "deviceCompliancePolicyScript": null
+  },
+  "assignments": [
+    {
+      "target": {
+        "@odata.type": "#microsoft.graph.groupAssignmentTarget",
+        "groupId": "BiometricKiosks-Group-ID"
+      }
+    }
+  ]
+}

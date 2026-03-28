@@ -1,0 +1,61 @@
+{
+  "displayName": "BiometricKiosk-Config",
+  "description": "Configuration profile for Windows IoT Enterprise biometric kiosk devices",
+  "platform": "Windows10",
+  "profileType": "custom",
+  "settings": [
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/Browser/AllowBrowser",
+      "value": "0",
+      "description": "Disable Microsoft Edge browser on kiosk devices"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/Security/RequireDeviceEncryption",
+      "value": "1",
+      "description": "Require BitLocker device encryption"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/System/AllowTelemetry",
+      "value": "0",
+      "description": "Disable telemetry on government devices"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/WiFi/AllowInternetSharing",
+      "value": "0",
+      "description": "Disable WiFi hotspot/internet sharing"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/Connectivity/AllowBluetooth",
+      "value": "0",
+      "description": "Disable Bluetooth on biometric kiosks"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/Camera/AllowCamera",
+      "value": "0",
+      "description": "Disable camera (biometric device has dedicated hardware)"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/DataProtection/AllowDirectMemoryAccess",
+      "value": "0",
+      "description": "Disable DMA access to prevent physical attacks"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/DeviceGuard/EnableVirtualizationBasedSecurity",
+      "value": "1",
+      "description": "Enable VBS for credential guard"
+    },
+    {
+      "omaUri": "./Device/Vendor/MSFT/Policy/Config/WindowsDefenderSecurityCenter/DisableVirusUI",
+      "value": "0",
+      "description": "Keep Defender UI visible"
+    }
+  ],
+  "assignments": [
+    {
+      "target": {
+        "@odata.type": "#microsoft.graph.groupAssignmentTarget",
+        "groupId": "BiometricKiosks-Group-ID"
+      }
+    }
+  ]
+}

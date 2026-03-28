@@ -1,0 +1,86 @@
+---
+# Default deny-all ingress policy for biometric-platform namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-ingress
+  namespace: biometric-platform
+  labels:
+    security-zone: restricted
+    project: opus-shropshire
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+# Allow internal communication within the namespace
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-internal
+  namespace: biometric-platform
+  labels:
+    security-zone: restricted
+    project: opus-shropshire
+spec:
+  podSelector:
+    matchLabels:
+      app: biometric-api
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: biometric-platform
+    - podSelector:
+        matchLabels:
+          security-zone: restricted
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 8080
+    - protocol: TCP
+      port: 8443
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: biometric-platform
+  - to:
+    - ipBlock:
+        cidr: 10.0.0.0/8
+    ports:
+    - protocol: TCP
+      port: 443
+  - to: []
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+# Allow health probe from Application Gateway
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-appgw-health-probe
+  namespace: biometric-platform
+spec:
+  podSelector:
+    matchLabels:
+      app: biometric-api
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 10.0.2.0/24
+    ports:
+    - protocol: TCP
+      port: 8080
